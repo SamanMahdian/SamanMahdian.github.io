@@ -85,6 +85,9 @@ h3{font-size:1.08rem;margin:0 0 6px;line-height:1.35}
 .panels .pair{grid-template-columns:1fr;align-content:center}
 .panels .pair video{aspect-ratio:4/3}
 .panels .card:hover{transform:none}
+/* wide video on top, text below */
+.panels .card.stacked{flex-direction:column}
+.panels .card.stacked>video{width:100%;height:auto;min-height:0;aspect-ratio:16/9}
 
 /* filters */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}

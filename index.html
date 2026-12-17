@@ -84,13 +84,24 @@
     Selected projects from my open-source repository
     <a href="https://github.com/SamanMahdian/emboddied-AI-simulation" target="_blank" rel="noopener">emboddied-AI-simulation</a>.
     Each one has its own README with the method, results and how to run it. The MuJoCo projects
-    run on a CPU; the Isaac Lab projects were trained on my own RTX 4060 Ti with 4096 parallel environments.
+    run on a CPU; the Isaac Lab projects were trained on my own RTX 4060 Ti with up to 4096 parallel environments.
   </p>
 
   <div class="proj">
   <div class="tabs" role="tablist" aria-label="Projects"></div>
   <div class="panels">
 
+
+    <article class="card stacked" data-tags="rl il">
+      <video src="assets/media/pouring_isaac.mp4" poster="assets/media/pouring_isaac.jpg" aria-label="Simulated UR7e pours blue beads from one glass beaker into another, seen from four cameras" muted loop playsinline preload="none"></video>
+      <div class="card-body">
+        <div class="tags"><span>Isaac Lab</span><span>PPO</span><span>Imitation learning</span><span>UR7e</span></div>
+        <h3>Pouring 100 ml into a second beaker</h3>
+        <p>The robot grasps a 500 ml beaker from the side, carries it to a second one, pours 100 ml and turns it upright again. Beads stand in for the liquid. Trained in stages with PPO; when to stop pouring was learned from a simple rule (DAgger).</p>
+        <p class="result">80 to 83 % success in two tests of 1000 runs, 87 % within 10 ml</p>
+        <a class="more" href="https://github.com/SamanMahdian/emboddied-AI-simulation/tree/main/ur7e-pouring-isaaclab" target="_blank" rel="noopener">Code and README →</a>
+      </div>
+    </article>
 
     <article class="card" data-tags="rl">
       <video src="assets/media/pick_place_isaac.mp4" poster="assets/media/pick_place_isaac.jpg" muted loop playsinline preload="none"></video>

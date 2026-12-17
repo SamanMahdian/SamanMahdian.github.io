@@ -23,9 +23,12 @@
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="#top">Saman Mahdian</a>
-    <nav>
-      <a href="#about">About</a>
+    <button id="menu" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <nav id="navlinks">
       <a href="#projects">Projects</a>
+      <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
@@ -56,24 +59,12 @@
   </figure>
 </section>
 
-<!-- ============ ABOUT ============ -->
-<section id="about" class="wrap section about">
-  <img class="portrait" src="assets/hero.jpg" alt="Saman Mahdian standing next to a humanoid robot at a robotics event" loading="lazy" width="399" height="653">
-  <div>
-    <h2>About me</h2>
-    <p>
-      I am an M.Sc. Information Engineering student writing my master thesis on Vision-Language-Action
-      models for robot manipulation. I train and test manipulation policies with reinforcement
-      learning and imitation learning, in simulation (MuJoCo, NVIDIA Isaac Lab) and on real
-      Universal Robots arms.
-    </p>
-    <p>My background is in biomedical engineering: a B.Sc. in Biomedical Engineering and several years of hands-on work with clinical and laboratory devices, which taught me how sensing, actuation and control come together in real hardware. In my M.Sc. in Information Engineering in Germany I moved to machine learning, applying computer vision to medical imaging and building neural network models for health data as a research assistant at Jade University. I also took part in the <a href="#hackathon">dAIper Challenge 2026</a>, an AI hackathon run by P&amp;G and FAU Erlangen-Nürnberg (photo below).</p>
-    <p>Since 2025 I have focused on robot learning: first building simulation and reinforcement learning pipelines in NVIDIA Isaac Sim and Isaac Lab, now benchmarking Vision-Language-Action models on a real UR7e for my master thesis. What I enjoy most is the full loop, from collecting data and designing rewards to finding out why a policy fails and fixing it.</p>
-    <p>Next to my thesis I build open-source simulation projects on my own PC to try ideas end to end.</p>
-    <figure class="group" id="hackathon">
-      <img src="assets/group.jpg" alt="Group photo of the dAIper Challenge 2026 hackathon participants" loading="lazy">
-      <figcaption>Participants of the dAIper Challenge 2026, an AI hackathon by P&amp;G and FAU Erlangen-Nürnberg</figcaption>
-    </figure>
+<!-- ============ THESIS (teaser, no results) ============ -->
+<section class="wrap thesis-wrap" aria-label="Master thesis">
+  <div class="thesis">
+    <div class="thesis-label">Master thesis · in progress</div>
+    <p class="thesis-title">Benchmarking Vision-Language-Action Models for Manipulation: System Design, Demonstration Collection and Deployment</p>
+    <p class="thesis-note">Real-robot work on a UR7e arm in industry. Results and details stay confidential until the thesis is complete.</p>
   </div>
 </section>
 
@@ -81,69 +72,81 @@
 <section id="projects" class="wrap section">
   <h2>Projects</h2>
   <p class="section-lead">
-    Selected projects from my open-source repository
-    <a href="https://github.com/SamanMahdian/emboddied-AI-simulation" target="_blank" rel="noopener">emboddied-AI-simulation</a>.
-    Each one has its own README with the method, results and how to run it. The MuJoCo projects
-    run on a CPU; the Isaac Lab projects were trained on my own RTX 4060 Ti with up to 4096 parallel environments.
+    Open-source simulation projects I built and trained on my own PC (RTX 4060 Ti, up to 4096 parallel environments).
+    Every number comes from my own runs; code, method and limitations are in each project's README on
+    <a href="https://github.com/SamanMahdian/emboddied-AI-simulation" target="_blank" rel="noopener">GitHub</a>.
   </p>
 
-  <div class="proj">
-  <div class="tabs" role="tablist" aria-label="Projects"></div>
-  <div class="panels">
+  <div class="slider" aria-roledescription="carousel" aria-label="Featured projects">
+    <div class="track" tabindex="0">
 
+      <article class="slide card" aria-roledescription="slide" aria-label="1 of 4">
+        <div class="media"><video src="assets/media/pick_place_isaac.mp4" poster="assets/media/pick_place_isaac.jpg" aria-label="Simulated UR7e picks up a glass beaker and places it upright on a target spot" muted loop playsinline preload="none"></video></div>
+        <div class="card-body">
+          <div class="tags"><span>Isaac Lab</span><span>PPO</span><span>Reward design</span><span>UR7e</span></div>
+          <h3>Pick and place a glass beaker with RL</h3>
+          <p>The UR7e with a Robotiq 2F-140 grasps a lab beaker, places it upright on a target spot and lets go. Trained with rsl_rl PPO on the GPU; the reward had to stop the policy from sliding, tilting, hovering and never releasing.</p>
+          <p class="result">98.6 % success, median 6.9 mm from the spot, 59 min training</p>
+          <a class="more" href="https://github.com/SamanMahdian/emboddied-AI-simulation/tree/main/ur7e-pick-place-isaaclab" target="_blank" rel="noopener">Code and README →</a>
+        </div>
+      </article>
 
-    <article class="card stacked" data-tags="rl il">
-      <video src="assets/media/pouring_isaac.mp4" poster="assets/media/pouring_isaac.jpg" aria-label="Simulated UR7e pours blue beads from one glass beaker into another, seen from four cameras" muted loop playsinline preload="none"></video>
-      <div class="card-body">
-        <div class="tags"><span>Isaac Lab</span><span>PPO</span><span>Imitation learning</span><span>UR7e</span></div>
-        <h3>Pouring 100 ml into a second beaker</h3>
-        <p>The robot grasps a 500 ml beaker from the side, carries it to a second one, pours 100 ml and turns it upright again. Beads stand in for the liquid. Trained in stages with PPO; when to stop pouring was learned from a simple rule (DAgger).</p>
-        <p class="result">80 to 83 % success in two tests of 1000 runs, 87 % within 10 ml</p>
-        <a class="more" href="https://github.com/SamanMahdian/emboddied-AI-simulation/tree/main/ur7e-pouring-isaaclab" target="_blank" rel="noopener">Code and README →</a>
-      </div>
-    </article>
+      <article class="slide card" aria-roledescription="slide" aria-label="2 of 4">
+        <div class="media"><video src="assets/media/pouring_isaac.mp4" poster="assets/media/pouring_isaac.jpg" aria-label="Simulated UR7e pours blue beads from one glass beaker into another, seen from four cameras" muted loop playsinline preload="none"></video></div>
+        <div class="card-body">
+          <div class="tags"><span>Isaac Lab</span><span>PPO</span><span>DAgger</span><span>UR7e</span></div>
+          <h3>Pouring 100 ml into a second beaker</h3>
+          <p>A side grasp on a 500 ml beaker, carry, pour 100 ml, turn upright again. Beads stand in for the liquid. Trained in stages with PPO; when to stop pouring was learned from a simple rule with DAgger.</p>
+          <p class="result">80 to 83 % success in two tests of 1000 runs, 87 % within 10 ml</p>
+          <a class="more" href="https://github.com/SamanMahdian/emboddied-AI-simulation/tree/main/ur7e-pouring-isaaclab" target="_blank" rel="noopener">Code and README →</a>
+        </div>
+      </article>
 
-    <article class="card" data-tags="rl">
-      <video src="assets/media/pick_place_isaac.mp4" poster="assets/media/pick_place_isaac.jpg" muted loop playsinline preload="none"></video>
-      <div class="card-body">
-        <div class="tags"><span>Isaac Lab</span><span>PPO</span><span>UR7e</span></div>
-        <h3>Pick and place with RL</h3>
-        <p>Reward design for grasping a beaker, placing it upright on a target spot and releasing it. Trained with rsl_rl on the GPU.</p>
-        <p class="result">98.6 % success, median 6.9 mm from the spot, 59 min training</p>
-        <a class="more" href="https://github.com/SamanMahdian/emboddied-AI-simulation/tree/main/ur7e-pick-place-isaaclab" target="_blank" rel="noopener">Code and README →</a>
-      </div>
-    </article>
+      <article class="slide card" aria-roledescription="slide" aria-label="3 of 4">
+        <div class="media pair">
+          <video src="assets/media/reach_ur7e.mp4" poster="assets/media/reach_ur7e.jpg" aria-label="UR7e reaching random goals" muted loop playsinline preload="none"></video>
+          <video src="assets/media/reach_panda.mp4" poster="assets/media/reach_panda.jpg" aria-label="Franka Panda reaching random goals" muted loop playsinline preload="none"></video>
+        </div>
+        <div class="card-body">
+          <div class="tags"><span>MuJoCo</span><span>Isaac Lab</span><span>PPO</span><span>UR7e</span><span>Panda</span></div>
+          <h3>Reach with PPO: 6 vs. 7 joints</h3>
+          <p>The same reach environment and PPO settings on a 6-joint UR7e and a 7-joint Franka Panda in MuJoCo, plus a GPU-parallel version in Isaac Lab.</p>
+          <p class="result">100 % success on both; median error UR7e 2.9 mm, Panda 6.6 mm (Isaac Lab: 3.8 mm)</p>
+          <a class="more" href="https://github.com/SamanMahdian/emboddied-AI-simulation/tree/main/reach-mujoco-ppo" target="_blank" rel="noopener">Code and README →</a>
+        </div>
+      </article>
 
-    <article class="card" data-tags="rl">
-      <video src="assets/media/lift_isaac.mp4" poster="assets/media/lift_isaac.jpg" muted loop playsinline preload="none"></video>
-      <div class="card-body">
-        <div class="tags"><span>Isaac Lab</span><span>PPO</span><span>UR7e</span></div>
-        <h3>Beaker lift with RL</h3>
-        <p>Grasping and lifting a lab beaker without tipping it. The lift reward is multiplied by an upright factor, so a tilted beaker earns nothing.</p>
-        <p class="result">99.4 % success, median 1.1 mm from the goal, 41 min training</p>
-        <a class="more" href="https://github.com/SamanMahdian/emboddied-AI-simulation/tree/main/ur7e-beaker-lift-isaaclab" target="_blank" rel="noopener">Code and README →</a>
-      </div>
-    </article>
+      <article class="slide card" aria-roledescription="slide" aria-label="4 of 4">
+        <div class="media"><video src="assets/media/lift_isaac.mp4" poster="assets/media/lift_isaac.jpg" aria-label="Simulated UR7e lifts a glass beaker upright" muted loop playsinline preload="none"></video></div>
+        <div class="card-body">
+          <div class="tags"><span>Isaac Lab</span><span>Domain randomization</span><span>Robustness</span></div>
+          <h3>Beaker lift, and how robust it is</h3>
+          <p>A lift policy that keeps the beaker upright, then a domain-randomized version (mass, friction, arm stiffness, position noise) tested next to the plain one on the same shifted conditions.</p>
+          <p class="result">99.4 % lift success; with 2 cm position noise 95.6 % instead of 75.8 %</p>
+          <a class="more" href="https://github.com/SamanMahdian/emboddied-AI-simulation/tree/main/beaker-lift-robustness" target="_blank" rel="noopener">Code and README →</a>
+        </div>
+      </article>
 
-    <article class="card" data-tags="rl eval">
-      <img src="assets/media/robustness.png" alt="Success rate of the plain and the domain-randomized lift policy under shifted conditions" loading="lazy" class="chart">
-      <div class="card-body">
-        <div class="tags"><span>Isaac Lab</span><span>Domain randomization</span></div>
-        <h3>Robustness study</h3>
-        <p>The lift policy fine-tuned with randomized beaker mass, friction, arm stiffness and position noise, then tested next to the plain policy on the same shifted conditions.</p>
-        <p class="result">95.6 % instead of 75.8 % success with 2 cm position noise</p>
-        <a class="more" href="https://github.com/SamanMahdian/emboddied-AI-simulation/tree/main/beaker-lift-robustness" target="_blank" rel="noopener">Code and README →</a>
-      </div>
-    </article>
+    </div>
+    <div class="slider-ctl">
+      <button class="arrow prev" type="button" aria-label="Previous project">‹</button>
+      <div class="dots" role="tablist" aria-label="Choose a project"></div>
+      <button class="arrow next" type="button" aria-label="Next project">›</button>
+    </div>
+  </div>
 
-    <article class="card text-card wide" data-tags="rl" data-tab="What went wrong in RL training">
-      <div class="card-body">
-        <div class="tags"><span>Isaac Lab</span><span>Reward design</span><span>Debugging</span></div>
-        <h3>What went wrong in RL training, and how I fixed it</h3>
-        <p>A policy does exactly what the reward pays for, not what I meant. These are seven real failures from
-      training the Isaac Lab tasks. Each clip shows the failed run on the left and the fixed one on the right.
+  <details class="card text-card fails-box">
+    <summary>
+      <span>
+        <span class="tags"><span>Reward design</span><span>Debugging</span></span>
+        <b class="fails-title">What went wrong in RL training, and how I fixed it</b>
+        <span class="fails-sub">Seven real failures with before/after clips. Click to open.</span>
+      </span>
+    </summary>
+    <div class="card-body">
+      <p>A policy does exactly what the reward pays for, not what I meant. Each clip shows the failed run on the left and the fixed one on the right.
       Full notes: <a href="https://github.com/SamanMahdian/emboddied-AI-simulation/blob/main/isaaclab_ur7e/TRAINING_NOTES.md" target="_blank" rel="noopener">TRAINING_NOTES.md</a>.</p>
-    <div class="fails">
+<div class="fails">
       <details class="fail">
         <summary><span class="n">1</span> The beaker is carried tilted</summary>
         <video src="assets/media/fail_tilt.mp4" poster="assets/media/fail_tilt.jpg" muted loop playsinline preload="none"></video>
@@ -187,85 +190,38 @@
         <b>Fix:</b> start from the finished policy, lower entropy bonus, privileged critic. Result: 95.6 % under 2 cm noise.</p>
       </details>
     </div>
-      </div>
-    </article>
+    </div>
+  </details>
 
+  <h3 class="more-h">More projects</h3>
+  <ul class="more-list">
+    <li><a href="https://github.com/SamanMahdian/emboddied-AI-simulation/tree/main/mujoco-task-suite" target="_blank" rel="noopener">Task suite: UR7e vs. Franka Panda</a> <span>5 tasks, 5,000 episodes, perception-error sweep; grasping tolerates 20 mm, stacking breaks above 5 mm</span></li>
+    <li><a href="https://github.com/SamanMahdian/emboddied-AI-simulation/tree/main/ur7e-obstacle-pick-place-isaaclab" target="_blank" rel="noopener">Pick and place over a barrier</a> <span>Isaac Lab, staged training; 99.2 % without touching the barrier</span></li>
+    <li><a href="https://github.com/SamanMahdian/emboddied-AI-simulation/tree/main/lab-pipelines-comparison" target="_blank" rel="noopener">Learned policy vs. detector + IK</a> <span>behavior cloning 92–95 % in distribution, 0 % on an unseen beaker size</span></li>
+    <li><a href="https://github.com/SamanMahdian/emboddied-AI-simulation/tree/main/beaker-lift-imitation" target="_blank" rel="noopener">Imitation learning: BC vs. action chunking</a> <span>2 policies × 5 dataset sizes × 3 seeds</span></li>
+    <li><a href="https://github.com/SamanMahdian/emboddied-AI-simulation/tree/main/ur-policy-to-ursim" target="_blank" rel="noopener">From simulation to the robot interface</a> <span>reach policy through ur_rtde servoJ with safety checks</span></li>
+    <li><a href="https://github.com/SamanMahdian/emboddied-AI-simulation/tree/main/ur7e-mujoco-scene" target="_blank" rel="noopener">Robot models: UR7e + Robotiq 2F-140, Panda</a> <span>MuJoCo models, IK, checked against UR's DH table</span></li>
+  </ul>
+</section>
 
-    <article class="card" data-tags="rl">
-      <div class="pair">
-        <video src="assets/media/reach_ur7e.mp4" poster="assets/media/reach_ur7e.jpg" muted loop playsinline preload="none"></video>
-        <video src="assets/media/reach_panda.mp4" poster="assets/media/reach_panda.jpg" muted loop playsinline preload="none"></video>
-      </div>
-      <div class="card-body">
-        <div class="tags"><span>MuJoCo</span><span>Stable-Baselines3</span><span>UR7e</span><span>Panda</span></div>
-        <h3>Reach with PPO: 6 vs. 7 joints</h3>
-        <p>The same reach environment and PPO settings on a UR7e and a Franka Panda, plus a GPU version in Isaac Lab (100 %, 3.8 mm).</p>
-        <p class="result">Both 100 % success; median error UR7e 2.9 mm, Panda 6.6 mm</p>
-        <a class="more" href="https://github.com/SamanMahdian/emboddied-AI-simulation/tree/main/reach-mujoco-ppo" target="_blank" rel="noopener">Code and README →</a>
-      </div>
-    </article>
-
-    <article class="card" data-tags="eval">
-      <div class="pair">
-        <video src="assets/media/tasks_ur7e.mp4" poster="assets/media/tasks_ur7e.jpg" muted loop playsinline preload="none"></video>
-        <video src="assets/media/tasks_panda.mp4" poster="assets/media/tasks_panda.jpg" muted loop playsinline preload="none"></video>
-      </div>
-      <div class="card-body">
-        <div class="tags"><span>MuJoCo</span><span>Scripted experts</span><span>2 robots</span></div>
-        <h3>Task suite: UR7e vs. Franka Panda</h3>
-        <p>Lift, push, stack, drawer and bin tasks with the same code on both robots, swept over perception errors from 0 to 20 mm.</p>
-        <p class="result">5,000 episodes; grasping tolerates 20 mm error, stacking breaks above 5 mm</p>
-        <a class="more" href="https://github.com/SamanMahdian/emboddied-AI-simulation/tree/main/mujoco-task-suite" target="_blank" rel="noopener">Code and README →</a>
-      </div>
-    </article>
-
-    <article class="card" data-tags="il eval">
-      <video src="assets/media/learned_new_size.mp4" poster="assets/media/learned_new_size.jpg" muted loop playsinline preload="none"></video>
-      <div class="card-body">
-        <div class="tags"><span>MuJoCo</span><span>Behavior cloning</span><span>RGB-D</span></div>
-        <h3>Learned policy vs. detector + IK</h3>
-        <p>Two full pick-and-place pipelines tested on conditions they were not built for: distractor beakers, a new target color and a smaller beaker.</p>
-        <p class="result">Learned policy 92–95 % in distribution, 0 % on the unseen beaker size</p>
-        <a class="more" href="https://github.com/SamanMahdian/emboddied-AI-simulation/tree/main/lab-pipelines-comparison" target="_blank" rel="noopener">Code and README →</a>
-      </div>
-    </article>
-
-    <article class="card" data-tags="il">
-      <video src="assets/media/bc_policy.mp4" poster="assets/media/bc_policy.jpg" muted loop playsinline preload="none"></video>
-      <div class="card-body">
-        <div class="tags"><span>MuJoCo</span><span>PyTorch</span><span>Action chunking</span></div>
-        <h3>Imitation learning: BC vs. action chunking</h3>
-        <p>How many demonstrations a policy needs, and whether ACT-style action chunking with temporal ensembling helps. 2 policies × 5 dataset sizes × 3 seeds.</p>
-        <p class="result">Both reach 100 % from 100 demos; chunking gave no gain on scripted data</p>
-        <a class="more" href="https://github.com/SamanMahdian/emboddied-AI-simulation/tree/main/beaker-lift-imitation" target="_blank" rel="noopener">Code and README →</a>
-      </div>
-    </article>
-
-    <article class="card" data-tags="sim">
-      <div class="pair">
-        <video src="assets/media/ur7e_scene.mp4" poster="assets/media/ur7e_scene.jpg" muted loop playsinline preload="none"></video>
-        <video src="assets/media/panda_scene.mp4" poster="assets/media/panda_scene.jpg" muted loop playsinline preload="none"></video>
-      </div>
-      <div class="card-body">
-        <div class="tags"><span>MuJoCo</span><span>Kinematics</span><span>IK</span></div>
-        <h3>Robot models: UR7e + Robotiq 2F-140, Panda</h3>
-        <p>UR7e arm and 2F-140 gripper merged from two public sources and checked against UR's DH table; 7-joint Panda IK with null-space posture control.</p>
-        <p class="result">FK error 0.000 mm vs. DH over 1000 poses; Panda IK median 0.04 mm</p>
-        <a class="more" href="https://github.com/SamanMahdian/emboddied-AI-simulation/tree/main/ur7e-mujoco-scene" target="_blank" rel="noopener">Code and README →</a>
-      </div>
-    </article>
-
-    <article class="card text-card" data-tags="rl sim">
-      <div class="card-body">
-        <div class="tags"><span>ur_rtde</span><span>URSim</span><span>Deployment</span></div>
-        <h3>From simulation to the robot interface</h3>
-        <p>The MuJoCo reach policy running in a 20 Hz loop through ur_rtde <code>servoJ</code>, the same software path a real UR uses, with safety checks on goal range, joint steps, TCP height and loop timing.</p>
-        <p class="result">1.9 mm and 3.0 mm final error in the simulated-robot dry run</p>
-        <a class="more" href="https://github.com/SamanMahdian/emboddied-AI-simulation/tree/main/ur-policy-to-ursim" target="_blank" rel="noopener">Code and README →</a>
-      </div>
-    </article>
-
-  </div>
+<!-- ============ ABOUT ============ -->
+<section id="about" class="wrap section about">
+  <img class="portrait" src="assets/hero.jpg" alt="Saman Mahdian standing next to a humanoid robot at a robotics event" loading="lazy" width="399" height="653">
+  <div>
+    <h2>About me</h2>
+    <p>
+      I am an M.Sc. Information Engineering student writing my master thesis on Vision-Language-Action
+      models for robot manipulation. I train and test manipulation policies with reinforcement
+      learning and imitation learning, in simulation (MuJoCo, NVIDIA Isaac Lab) and on real
+      Universal Robots arms.
+    </p>
+    <p>My background is in biomedical engineering: a B.Sc. in Biomedical Engineering and several years of hands-on work with clinical and laboratory devices, which taught me how sensing, actuation and control come together in real hardware. In my M.Sc. in Information Engineering in Germany I moved to machine learning, applying computer vision to medical imaging and building neural network models for health data as a research assistant at Jade University. I also took part in the <a href="#hackathon">dAIper Challenge 2026</a>, an AI hackathon run by P&amp;G and FAU Erlangen-Nürnberg (photo below).</p>
+    <p>Since 2025 I have focused on robot learning: first building simulation and reinforcement learning pipelines in NVIDIA Isaac Sim and Isaac Lab, now benchmarking Vision-Language-Action models on a real UR7e for my master thesis. What I enjoy most is the full loop, from collecting data and designing rewards to finding out why a policy fails and fixing it.</p>
+    <p>Next to my thesis I build open-source simulation projects on my own PC to try ideas end to end.</p>
+    <figure class="group" id="hackathon">
+      <img src="assets/group.jpg" alt="Group photo of the dAIper Challenge 2026 hackathon participants" loading="lazy">
+      <figcaption>Participants of the dAIper Challenge 2026, an AI hackathon by P&amp;G and FAU Erlangen-Nürnberg</figcaption>
+    </figure>
   </div>
 </section>
 

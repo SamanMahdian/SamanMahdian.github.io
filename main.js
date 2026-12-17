@@ -5,34 +5,50 @@ document.getElementById('theme').addEventListener('click', function () {
   localStorage.setItem('theme', t);
 });
 
-// project tabs: one project visible at a time
+// mobile menu
 {
-  const tabs = document.querySelector('.tabs');
-  const cards = [...document.querySelectorAll('.panels .card')];
-  const btns = cards.map((card, i) => {
-    const b = document.createElement('button');
-    b.className = 'tab'; b.type = 'button'; b.role = 'tab';
-    b.id = 'tab-' + i; card.id = 'panel-' + i;
-    b.setAttribute('aria-controls', card.id); card.setAttribute('role', 'tabpanel');
-    b.textContent = card.dataset.tab || card.querySelector('h3').textContent;
-    b.addEventListener('click', () => show(i));
-    tabs.appendChild(b);
-    return b;
+  const btn = document.getElementById('menu'), nav = document.getElementById('navlinks');
+  const set = open => { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+  btn.addEventListener('click', () => set(!nav.classList.contains('open')));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+}
+
+// project slider: swipe or scroll on touch, arrows, dots, arrow keys
+{
+  const track = document.querySelector('.track');
+  const slides = [...track.querySelectorAll('.slide')];
+  const dotsBox = document.querySelector('.dots');
+  const prev = document.querySelector('.arrow.prev'), next = document.querySelector('.arrow.next');
+  let cur = 0;
+  const dots = slides.map((s, i) => {
+    const d = document.createElement('button');
+    d.className = 'dot'; d.type = 'button'; d.setAttribute('role', 'tab');
+    d.setAttribute('aria-label', s.querySelector('h3').textContent);
+    d.addEventListener('click', () => go(i));
+    dotsBox.appendChild(d);
+    return d;
   });
-  function show(i) {
-    cards.forEach((c, k) => {
-      c.classList.toggle('on', k === i);
-      btns[k].setAttribute('aria-selected', k === i);
-      btns[k].tabIndex = k === i ? 0 : -1;
-      if (k !== i) c.querySelectorAll('video').forEach(v => v.pause());
-    });
+  function go(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft - 2, behavior: 'smooth' });
   }
-  tabs.addEventListener('keydown', e => {
-    const k = btns.indexOf(document.activeElement); if (k < 0) return;
-    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return;
-    e.preventDefault(); const n = (k + d + btns.length) % btns.length; show(n); btns[n].focus();
+  function mark(i) {
+    cur = i;
+    dots.forEach((d, k) => d.setAttribute('aria-selected', k === i));
+    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+  }
+  prev.addEventListener('click', () => go(cur - 1));
+  next.addEventListener('click', () => go(cur + 1));
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
   });
-  show(0);
+  const so = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) mark(slides.indexOf(e.target));
+  }), { root: track, threshold: 0.6 });
+  slides.forEach(s => so.observe(s));
+  mark(0);
 }
 
 // play videos only while visible (saves data and CPU); respect reduced motion

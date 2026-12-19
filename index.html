@@ -80,7 +80,18 @@
   <div class="slider" aria-roledescription="carousel" aria-label="Featured projects">
     <div class="track" tabindex="0">
 
-      <article class="slide card" aria-roledescription="slide" aria-label="1 of 4">
+      <article class="slide card" aria-roledescription="slide" aria-label="1 of 5">
+        <div class="media"><video src="assets/media/pour_and_weigh.mp4" poster="assets/media/pour_and_weigh.jpg" aria-label="Simulated UR7e puts a beaker on a lab balance, pours blue beads into it and reads the display with its wrist camera" muted loop playsinline preload="none"></video></div>
+        <div class="card-body">
+          <div class="tags"><span>Isaac Lab</span><span>PPO</span><span>DAgger</span><span>Behavior tree</span><span>UR7e</span></div>
+          <h3>Pour and weigh: the robot checks its own work</h3>
+          <p>The UR7e puts an empty beaker on a lab balance, pours 100 g from a second one and reads the display with its wrist camera before and after. Five trained policies do the movements, a behavior tree puts them in order, and the open-source model PARSeq reads the numbers. Beads stand in for the liquid.</p>
+          <p class="result">75 % of 400 complete runs within 10 g, 66 % also without spilling; with the wrist camera 17 of 20 runs, display read right 74 of 74 times</p>
+          <a class="more" href="https://github.com/SamanMahdian/emboddied-AI-simulation/tree/main/ur7e-pour-and-weigh-isaaclab" target="_blank" rel="noopener">Code and README →</a>
+        </div>
+      </article>
+
+      <article class="slide card" aria-roledescription="slide" aria-label="2 of 5">
         <div class="media"><video src="assets/media/pick_place_isaac.mp4" poster="assets/media/pick_place_isaac.jpg" aria-label="Simulated UR7e picks up a glass beaker and places it upright on a target spot" muted loop playsinline preload="none"></video></div>
         <div class="card-body">
           <div class="tags"><span>Isaac Lab</span><span>PPO</span><span>Reward design</span><span>UR7e</span></div>
@@ -91,7 +102,7 @@
         </div>
       </article>
 
-      <article class="slide card" aria-roledescription="slide" aria-label="2 of 4">
+      <article class="slide card" aria-roledescription="slide" aria-label="3 of 5">
         <div class="media"><video src="assets/media/pouring_isaac.mp4" poster="assets/media/pouring_isaac.jpg" aria-label="Simulated UR7e pours blue beads from one glass beaker into another, seen from four cameras" muted loop playsinline preload="none"></video></div>
         <div class="card-body">
           <div class="tags"><span>Isaac Lab</span><span>PPO</span><span>DAgger</span><span>UR7e</span></div>
@@ -102,7 +113,7 @@
         </div>
       </article>
 
-      <article class="slide card" aria-roledescription="slide" aria-label="3 of 4">
+      <article class="slide card" aria-roledescription="slide" aria-label="4 of 5">
         <div class="media pair">
           <video src="assets/media/reach_ur7e.mp4" poster="assets/media/reach_ur7e.jpg" aria-label="UR7e reaching random goals" muted loop playsinline preload="none"></video>
           <video src="assets/media/reach_panda.mp4" poster="assets/media/reach_panda.jpg" aria-label="Franka Panda reaching random goals" muted loop playsinline preload="none"></video>
@@ -116,14 +127,14 @@
         </div>
       </article>
 
-      <article class="slide card" aria-roledescription="slide" aria-label="4 of 4">
-        <div class="media"><video src="assets/media/lift_isaac.mp4" poster="assets/media/lift_isaac.jpg" aria-label="Simulated UR7e lifts a glass beaker upright" muted loop playsinline preload="none"></video></div>
+      <article class="slide card" aria-roledescription="slide" aria-label="5 of 5">
+        <div class="media"><video src="assets/media/tube_rack.mp4" poster="assets/media/tube_rack.jpg" aria-label="Simulated Franka Panda takes a test tube out of a white rack and puts it into a hole of a yellow rack" muted loop playsinline preload="none"></video></div>
         <div class="card-body">
-          <div class="tags"><span>Isaac Lab</span><span>Domain randomization</span><span>Robustness</span></div>
-          <h3>Beaker lift, and how robust it is</h3>
-          <p>A lift policy that keeps the beaker upright, then a domain-randomized version (mass, friction, arm stiffness, position noise) tested next to the plain one on the same shifted conditions.</p>
-          <p class="result">99.4 % lift success; with 2 cm position noise 95.6 % instead of 75.8 %</p>
-          <a class="more" href="https://github.com/SamanMahdian/emboddied-AI-simulation/tree/main/beaker-lift-robustness" target="_blank" rel="noopener">Code and README →</a>
+          <div class="tags"><span>Isaac Lab</span><span>PPO</span><span>Insertion</span><span>Panda</span></div>
+          <h3>Test tube from one rack into another</h3>
+          <p>The Franka Panda takes a 15 ml centrifuge tube out of a rack and puts it into a given hole of a second rack, with only 1.7 mm of room on each side. Trained with PPO, straight-line gripper control and a speed limit.</p>
+          <p class="result">99.3 % and 99.7 % success in two tests of 1000 runs, top speed 0.19 m/s</p>
+          <a class="more" href="https://github.com/SamanMahdian/emboddied-AI-simulation/tree/main/panda-tube-rack-isaaclab" target="_blank" rel="noopener">Code and README →</a>
         </div>
       </article>
 
